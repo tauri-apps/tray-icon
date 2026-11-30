@@ -873,7 +873,7 @@ impl Default for Rect {
     }
 }
 
-/// A reciever that could be used to listen to tray events.
+/// A receiver that could be used to listen to tray events.
 pub type TrayIconEventReceiver = Receiver<TrayIconEvent>;
 type TrayIconEventHandler = Box<dyn Fn(TrayIconEvent) + Send + Sync + 'static>;
 

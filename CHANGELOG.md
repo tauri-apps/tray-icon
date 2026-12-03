@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.28.0]
+
+- [`9c9141d`](https://www.github.com/tauri-apps/tray-icon/commit/9c9141d9468a1fc5a897100c59244c92c49f653f) ([#414](https://www.github.com/tauri-apps/tray-icon/pull/414) by [@amrbashir](https://www.github.com/tauri-apps/tray-icon/../../amrbashir)) Build docs.rs documentation with all features for Linux, Windows, and macOS.
+- [`39a7e63`](https://www.github.com/tauri-apps/tray-icon/commit/39a7e63fceca9d39187a0eb86069bf72b0d2c515) ([#409](https://www.github.com/tauri-apps/tray-icon/pull/409) by [@trypsynth](https://www.github.com/tauri-apps/tray-icon/../../trypsynth)) On macOS, VoiceOver and other assistive apps can now open the tray menu by pressing the icon, when showing the menu on left-click is enabled.
+- [`5d0b69a`](https://www.github.com/tauri-apps/tray-icon/commit/5d0b69a9ec78b1864c818d821ede66ac48e9a532) ([#407](https://www.github.com/tauri-apps/tray-icon/pull/407) by [@Tunglies](https://www.github.com/tauri-apps/tray-icon/../../Tunglies)) Add `TrayIcon::set_attributed_title` to set styled tray titles on macOS.
+
 ## [0.27.0]
 
 - [`25675c3`](https://www.github.com/tauri-apps/tray-icon/commit/25675c359c01471a8ee81f9b5b37cb10e5455afa) ([#398](https://www.github.com/tauri-apps/tray-icon/pull/398) by [@amrbashir](https://www.github.com/tauri-apps/tray-icon/../../amrbashir)) Improve custom tray icon compatibility and rapid updates on Linux when using AppIndicator. Keep the current icon visible if an update fails.

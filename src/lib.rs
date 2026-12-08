@@ -802,6 +802,25 @@ pub enum TrayIconEvent {
         button: MouseButton,
         /// Mouse button state when this event was triggered.
         button_state: MouseButtonState,
+        /// [XDG activation token] the StatusNotifier host provided for this click.
+        ///
+        /// On Wayland an application may only raise or focus its own window with such a
+        /// token. Hand it to the toolkit before presenting the window, e.g. with
+        /// `gtk_window_set_startup_id` or `gdk_wayland_display_set_startup_notification_id`.
+        ///
+        /// ## Platform-specific:
+        ///
+        /// - **Linux/BSD KSNI backend:** `Some` when the host sent a non-empty token before or
+        ///   with this click; `None` otherwise (including when a host delivers the token only
+        ///   after the synchronous D-Bus callback returns).
+        /// - **Other platforms and backends:** Always `None`.
+        ///
+        /// [XDG activation token]: https://wayland.app/protocols/xdg-activation-v1
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        activation_token: Option<String>,
     },
     /// A double click happened on the tray icon. **Windows Only**
     DoubleClick {
@@ -948,6 +967,7 @@ mod tests {
             id: TrayIconId::new("id"),
             position: dpi::PhysicalPosition::default(),
             rect: Rect::default(),
+            activation_token: None,
         };
 
         let value = serde_json::to_value(&event).unwrap();
@@ -973,6 +993,41 @@ mod tests {
                     },
                 }
             })
-        )
+        );
+
+        let deserialized: TrayIconEvent = serde_json::from_value(value).unwrap();
+        assert!(matches!(
+            deserialized,
+            TrayIconEvent::Click {
+                activation_token: None,
+                ..
+            }
+        ));
+    }
+
+    #[cfg(feature = "serde")]
+    #[test]
+    fn it_serializes_and_deserializes_activation_token() {
+        use super::*;
+        let event = TrayIconEvent::Click {
+            button: MouseButton::Left,
+            button_state: MouseButtonState::Up,
+            id: TrayIconId::new("id"),
+            position: dpi::PhysicalPosition::default(),
+            rect: Rect::default(),
+            activation_token: Some("token-123".to_owned()),
+        };
+
+        let value = serde_json::to_value(&event).unwrap();
+        assert_eq!(value["activationToken"], "token-123");
+
+        let deserialized: TrayIconEvent = serde_json::from_value(value).unwrap();
+        assert!(matches!(
+            deserialized,
+            TrayIconEvent::Click {
+                activation_token: Some(token),
+                ..
+            } if token == "token-123"
+        ));
     }
 }

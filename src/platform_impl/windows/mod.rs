@@ -447,6 +447,7 @@ unsafe extern "system" fn tray_proc(
                     position,
                     button: MouseButton::Left,
                     button_state: MouseButtonState::Down,
+                    activation_token: None,
                 },
                 WM_RBUTTONDOWN => TrayIconEvent::Click {
                     id,
@@ -454,6 +455,7 @@ unsafe extern "system" fn tray_proc(
                     position,
                     button: MouseButton::Right,
                     button_state: MouseButtonState::Down,
+                    activation_token: None,
                 },
                 WM_MBUTTONDOWN => TrayIconEvent::Click {
                     id,
@@ -461,6 +463,7 @@ unsafe extern "system" fn tray_proc(
                     position,
                     button: MouseButton::Middle,
                     button_state: MouseButtonState::Down,
+                    activation_token: None,
                 },
                 WM_LBUTTONUP => TrayIconEvent::Click {
                     id,
@@ -468,6 +471,7 @@ unsafe extern "system" fn tray_proc(
                     position,
                     button: MouseButton::Left,
                     button_state: MouseButtonState::Up,
+                    activation_token: None,
                 },
                 WM_RBUTTONUP => TrayIconEvent::Click {
                     id,
@@ -475,6 +479,7 @@ unsafe extern "system" fn tray_proc(
                     position,
                     button: MouseButton::Right,
                     button_state: MouseButtonState::Up,
+                    activation_token: None,
                 },
                 WM_MBUTTONUP => TrayIconEvent::Click {
                     id,
@@ -482,6 +487,7 @@ unsafe extern "system" fn tray_proc(
                     position,
                     button: MouseButton::Middle,
                     button_state: MouseButtonState::Up,
+                    activation_token: None,
                 },
                 WM_LBUTTONDBLCLK => TrayIconEvent::DoubleClick {
                     id,

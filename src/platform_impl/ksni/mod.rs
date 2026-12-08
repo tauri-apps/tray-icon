@@ -190,6 +190,8 @@ impl StatusNotifierTray {
             rect: Rect::default(),
             button,
             button_state: MouseButtonState::Up,
+            // Only valid while ksni dispatches this event, so read it here.
+            activation_token: ksni::current_xdg_activation_token(),
         });
     }
 }

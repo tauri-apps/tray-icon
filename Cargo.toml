@@ -56,7 +56,7 @@ features = [
 [target."cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))".dependencies]
 libappindicator = { version = "0.10", optional = true }
 dirs = { version = "7", optional = true }
-ksni = { version = "0.3.6", default-features = false, features = [
+ksni = { version = "0.3.8", default-features = false, features = [
   "async-io",
   "blocking",
 ], optional = true }

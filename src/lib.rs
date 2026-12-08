@@ -802,6 +802,23 @@ pub enum TrayIconEvent {
         button: MouseButton,
         /// Mouse button state when this event was triggered.
         button_state: MouseButtonState,
+        /// [XDG activation token] the StatusNotifier host provided for this click.
+        ///
+        /// On Wayland an application may only raise or focus its own window with such a
+        /// token. Hand it to the toolkit before presenting the window, e.g. with
+        /// `gtk_window_set_startup_id` or `gdk_wayland_display_set_startup_notification_id`.
+        ///
+        /// ## Platform-specific:
+        ///
+        /// - **Linux/BSD KSNI backend:** `Some` when the host sent a token for this click.
+        /// - **Other platforms and backends:** Always `None`.
+        ///
+        /// [XDG activation token]: https://wayland.app/protocols/xdg-activation-v1
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        activation_token: Option<String>,
     },
     /// A double click happened on the tray icon. **Windows Only**
     DoubleClick {
@@ -948,6 +965,7 @@ mod tests {
             id: TrayIconId::new("id"),
             position: dpi::PhysicalPosition::default(),
             rect: Rect::default(),
+            activation_token: None,
         };
 
         let value = serde_json::to_value(&event).unwrap();

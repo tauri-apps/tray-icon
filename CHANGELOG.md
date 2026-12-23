@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.29.0]
+
+- [`8e8f813`](https://www.github.com/tauri-apps/tray-icon/commit/8e8f81384998b73c0c3623480e5f487a5ca8a41a) ([#417](https://www.github.com/tauri-apps/tray-icon/pull/417) by [@hz-xiaxz](https://www.github.com/tauri-apps/tray-icon/../../hz-xiaxz)) Add `TrayIconEvent::Click::activation_token`. With the KSNI backend it carries the XDG activation token the StatusNotifier host provided for the click, which an application needs on Wayland to raise its window in response. It is always `None` on other platforms and backends. Update `ksni` to 0.3.9.
+
 ## [0.28.0]
 
 - [`9c9141d`](https://www.github.com/tauri-apps/tray-icon/commit/9c9141d9468a1fc5a897100c59244c92c49f653f) ([#414](https://www.github.com/tauri-apps/tray-icon/pull/414) by [@amrbashir](https://www.github.com/tauri-apps/tray-icon/../../amrbashir)) Build docs.rs documentation with all features for Linux, Windows, and macOS.

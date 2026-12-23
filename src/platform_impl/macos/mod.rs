@@ -659,6 +659,7 @@ fn send_mouse_event(
                 rect: icon_rect,
                 button: click_event.button,
                 button_state: click_event.state,
+                activation_token: None,
             }
         }
         MouseEventType::Enter => TrayIconEvent::Enter {

@@ -437,7 +437,14 @@ unsafe extern "system" fn tray_proc(
 
             let rect = match get_tray_rect(userdata.internal_id, userdata.guid, hwnd) {
                 Some(rect) => Rect::from(rect),
-                None => return 0,
+                // Without a rect the leave timer can't tell when the cursor leaves the icon.
+                None if lparam as u32 == WM_MOUSEMOVE => return 0,
+                // Replacement taskbars forward clicks for icons whose rect the shell doesn't
+                // know. The click is still valid, so report it at the cursor.
+                None => Rect {
+                    position,
+                    ..Default::default()
+                },
             };
 
             let event = match lparam as u32 {

@@ -7,5 +7,6 @@ ignore = [
     # zbus 4 pulled in by accesskit_unix > eframe used for examples only.
     "RUSTSEC-2026-0724",
     "RUSTSEC-2026-0740",
+    "RUSTSEC-2026-0741",
     "RUSTSEC-2026-0752",
 ]
